@@ -19,6 +19,7 @@ import * as Typography from "@libs/Typography";
 import React, { Suspense } from "react";
 import useSWR from "swr";
 import useIsMobile from "@hooks/useIsMobile";
+import LongDescription from "@components/LongDescription";
 
 const Container = styled.div<{ mobile: boolean }>`
   display: flex;
@@ -147,11 +148,23 @@ const ResourceModal: React.FC<{
               />
             )}
             {mobile ? (
-              <Typography.MobileResourceTitle>
-                {resource.creator
-                  ? `${resource.name} - ${resource.creator}`
-                  : resource.name}
-              </Typography.MobileResourceTitle>
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "2px",
+                  alignItems: "baseline",
+                }}
+              >
+                <Typography.MobileResourceTitle>
+                  {resource.name}
+                </Typography.MobileResourceTitle>
+                {resource.creator && (
+                  <Typography.Subtitle>
+                    by {resource.creator}
+                  </Typography.Subtitle>
+                )}
+              </div>
             ) : (
               <Typography.ResourceTitle
                 style={{ marginBottom: "10px", lineHeight: "100%" }}
@@ -199,10 +212,8 @@ const ResourceModal: React.FC<{
             </AllTabs>
             <HorizontalRow color={theme.primaryRow} />
           </TabsContainer>
-          {active === 0 && (
-            <Typography.Description fontSize="14px">
-              {resource.longDesc}
-            </Typography.Description>
+          {active === 0 && resource.longDesc && (
+            <LongDescription longDesc={resource.longDesc} />
           )}
           {active > 0 && (
             <ContentContainer>

@@ -31,7 +31,8 @@ const Heading = styled.div`
 `;
 
 const Content = styled.div<{ isMobile: boolean }>`
-  width: ${({ isMobile }) => (isMobile ? "100%" : `calc(100% - 90px)`)};
+  width: ${({ isMobile }) =>
+    isMobile ? "100%" : `calc(100% - 90px)`}; // TODO: Why did I do this?
   min-width: 0;
 `;
 const MainContent = styled.div`

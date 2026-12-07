@@ -100,7 +100,7 @@ export type ResourceInfo = {
   color?: string;
   resourceType: ResourceType;
   shortDesc?: string;
-  longDesc?: string;
+  longDesc?: Description | string;
   // recommendedContent?: Content[]; // Recommended content will be mostly used for historical figures (Martin Luther, Charles Spurgeon, etc.) where no "recent content" would be relevant
   badges: BadgeTypes[]; // Badges are just _id strings, and are displayed on the frontend
   links: ResourceLink[]; // All associated links
@@ -182,6 +182,13 @@ export enum Theme {
   LIGHT = "light",
   DARK = "dark",
 }
+
+/**
+ * Long description. Generic object that contains key/value pairs to be parsed by the frontend.
+ */
+export type Description = {
+  [key: string]: string | string[];
+};
 /**
  * Type of resource (ex: "ministry")
  */
