@@ -19,6 +19,7 @@ import Thumbnail from "@components/Thumbnail";
 import Link from "@components/Link";
 import Badge from "@components/Badge";
 import PageTemplate from "@pages/PageTemplate";
+import LongDescription from "@components/LongDescription";
 
 const Container = styled.div`
   display: flex;
@@ -28,6 +29,7 @@ const Container = styled.div`
   margin-top: 30px;
   padding-left: 45px;
   padding-right: 45px;
+  padding-bottom: 100px;
 `;
 const Body = styled.div`
   width: 70%;
@@ -167,10 +169,8 @@ const ResourcePage: React.FC = () => {
             </AllTabs>
             <HorizontalRow color={theme.primaryRow} />
           </TabsContainer>
-          {active === 0 && (
-            <Typography.Description fontSize="14px">
-              {resource.longDesc}
-            </Typography.Description>
+          {active === 0 && resource.longDesc && (
+            <LongDescription longDesc={resource.longDesc} />
           )}
           {active > 0 && (
             <ContentContainer>

@@ -36,8 +36,8 @@ const Container = styled.div<{ bColor: string; themeId: Theme }>`
     transform: scale(105%);
   } */
 `;
-const Icon = styled(SmallIcon)`
-  cursor: pointer;
+const Icon = styled(SmallIcon)<{ hover?: boolean }>`
+  cursor: ${({ hover }) => (hover === false ? `default` : `pointer`)};
 `;
 
 const Badge: React.FC<{

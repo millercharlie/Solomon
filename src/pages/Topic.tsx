@@ -21,6 +21,10 @@ const Topic: React.FC = () => {
     },
   );
 
+  React.useEffect(() => {
+    console.log(data);
+  }, [data]);
+
   return isLoading ? (
     <Spinner />
   ) : data ? (

@@ -1,7 +1,12 @@
 import styled from "@emotion/styled";
 import * as Typography from "@libs/Typography";
 
-import { RowType, type PageData, type ResourceInfo } from "@libs/Types";
+import {
+  PageType,
+  RowType,
+  type PageData,
+  type ResourceInfo,
+} from "@libs/Types";
 import React from "react";
 import ResourceModal from "@components/modals/ResourceModal";
 import { breakpoints, dummyResource } from "@libs/globals";
@@ -89,11 +94,12 @@ const StandardPage: React.FC<{ data: PageData }> = ({ data }) => {
         <ContentBackground sidebarOpen={sidebarOpen}>
           <Content isMobile={isMobile}>
             <Heading>
-              {doAnim && (
-                <Typography.Title>
-                  {data.longTitle ?? data.title}
-                </Typography.Title>
-              )}
+              {(doAnim && data.pageType === PageType.dashboard) ||
+                (data.pageType !== PageType.dashboard && (
+                  <Typography.Title>
+                    {data.longTitle ?? data.title}
+                  </Typography.Title>
+                ))}
               {data.longDesc && (
                 <Typography.LargeParagraph style={{ textWrap: "wrap" }}>
                   {data.longDesc}

@@ -5,6 +5,7 @@ import { type ResourceInfo, Controls } from "@libs/Types";
 import collapse from "@assets/arrows/collapse.svg?react";
 import up_down_arrow from "@assets/arrows/up_down_arrow.svg?react";
 import expand_arrows from "@assets/arrows/expand_arrows.svg?react";
+import { Link } from "react-router";
 
 const Container = styled.div`
   height: fit-content;
@@ -105,15 +106,12 @@ const ControlButtons: React.FC<{
                 />
               );
             case Controls.open_page:
-              return (
-                <a href={link}>
-                  <ActionButton
-                    icon={up_down_arrow}
-                    hover={true}
-                    rotate={45}
-                    key={control}
-                  />
-                </a>
+              return link ? (
+                <Link to={link} key={control}>
+                  <ActionButton icon={up_down_arrow} hover={true} rotate={45} />
+                </Link>
+              ) : (
+                <></>
               );
           }
         })
