@@ -27,8 +27,10 @@ const Container = styled.div<{ mobile: boolean }>`
   align-items: center;
 `;
 
-const Title = styled.div`
+const Title = styled.div<{ mobile: boolean }>`
   display: flex;
+  width: 100%;
+  width: ${({ mobile }) => (mobile ? `90%` : `70%`)};
   flex-direction: column;
   justify-content: center;
   text-align: center;
@@ -37,10 +39,11 @@ const Title = styled.div`
     gap: 15px;
   }
 `;
-const Left = styled.div`
+const Top = styled.div<{ mobile: boolean }>`
   display: flex;
+  width: 100%;
   align-items: center;
-  justify-content: center;
+  justify-content: ${({ mobile }) => (mobile ? `space-between` : `center`)};
   gap: 20px;
 `;
 
@@ -137,8 +140,8 @@ const ResourceModal: React.FC<{
   return (
     <Modal visible={visible} backgroundColor={resource.color}>
       <Container mobile={mobile}>
-        <Title>
-          <Left>
+        <Title mobile={mobile}>
+          <Top mobile={mobile}>
             {data?.pfp && (
               <Photo
                 src={data.pfp}
@@ -174,7 +177,17 @@ const ResourceModal: React.FC<{
                   : resource.name}
               </Typography.ResourceTitle>
             )}
-          </Left>
+            {mobile && (
+              <ControlButtons
+                resource={resource}
+                setSelectedResource={setSelectedResource}
+                controls={[Controls.fullscreen]}
+                dropdownActive={false}
+                setDropdownActive={noOp}
+                large={true}
+              />
+            )}
+          </Top>
           <Typography.Description
             fontSize={mobile ? "16px" : "20px"}
             italic={true}
@@ -271,14 +284,16 @@ const ResourceModal: React.FC<{
             </>
           )}
         </Body>
-        <LargeControlButtons
-          resource={resource}
-          setSelectedResource={setSelectedResource}
-          controls={[Controls.fullscreen]}
-          dropdownActive={false}
-          setDropdownActive={noOp}
-          large={true}
-        />
+        {!mobile && (
+          <LargeControlButtons
+            resource={resource}
+            setSelectedResource={setSelectedResource}
+            controls={[Controls.fullscreen]}
+            dropdownActive={false}
+            setDropdownActive={noOp}
+            large={true}
+          />
+        )}
       </Container>
     </Modal>
   );

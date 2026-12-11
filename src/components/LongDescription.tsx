@@ -21,9 +21,8 @@ const LongDescription: React.FC<{ longDesc: Description | string }> = ({
   longDesc,
 }) => {
   if (typeof longDesc === "string") {
-    return <Typography.Description>{longDesc}</Typography.Description>;
+    return <Typography.Paragraph>{longDesc}</Typography.Paragraph>;
   } else {
-    console.log(Object.entries(longDesc));
     return Object.entries(longDesc).map(([section, text]) => (
       <Container>
         <Typography.Subtitle>{capitalize(section)}</Typography.Subtitle>

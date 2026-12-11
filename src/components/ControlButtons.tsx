@@ -7,11 +7,11 @@ import up_down_arrow from "@assets/arrows/up_down_arrow.svg?react";
 import expand_arrows from "@assets/arrows/expand_arrows.svg?react";
 import { Link } from "react-router";
 
-const Container = styled.div`
+const Container = styled.div<{ count?: number }>`
   height: fit-content;
   display: grid;
   place-items: center;
-  grid-template-rows: repeat(3, 1fr);
+  grid-template-rows: repeat(${({ count }) => count ?? 3}, 1fr);
   gap: 6px;
   z-index: 2;
 `;
@@ -73,7 +73,7 @@ const ControlButtons: React.FC<{
   large,
 }) => {
   return (
-    <Container className={className}>
+    <Container className={className} count={controls.length}>
       {large ? (
         <LargeActionButton
           icon={collapse}
@@ -106,13 +106,19 @@ const ControlButtons: React.FC<{
                 />
               );
             case Controls.open_page:
-              return link ? (
-                <Link to={link} key={control}>
-                  <ActionButton icon={up_down_arrow} hover={true} rotate={45} />
-                </Link>
-              ) : (
-                <></>
+              return (
+                link && (
+                  <Link to={link} key={control}>
+                    <ActionButton
+                      icon={up_down_arrow}
+                      hover={true}
+                      rotate={45}
+                    />
+                  </Link>
+                )
               );
+            default:
+              return;
           }
         })
       )}
